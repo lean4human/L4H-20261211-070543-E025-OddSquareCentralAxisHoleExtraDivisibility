@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-070543-E025-OddSquareCentralAxisHoleExtraDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 0$, consider the $(2k+1)\\times(2k+1)$ square grid. For a fixed hole $h$, let $a(2k+1;h)$ count the near-perfect matchings that leave exactly $h$ unmatched. Equivalently, it counts the perfect matchings of the grid graph with $h$ deleted. For every such $k$, is it true that every admissible hole $h$ on the central row or the central column, other than the center, satisfies\n\n$$2^{k+1}\\mid a(2k+1;h)$$",
+          "title": "Extra divisibility for noncentral holes on the central axes of odd squares",
+          "value": "The statement asks for one more factor of two in the count at each admissible noncentral axial hole. This pointwise bound supplies the axial contribution needed in the proof of the reduction to Kong's conjecture on the total count."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 0$，考虑 $(2k+1)\\times(2k+1)$ 的正方形网格。对固定孔位 $h$，记 $a(2k+1;h)$ 为恰好留下 $h$ 未匹配的近完美匹配数，等价地，它是删除 $h$ 后所得网格图的完美匹配数。对每一个这样的 $k$，中央行或中央列上除正中心外的每一个可取孔位 $h$ 是否都满足\n\n$$2^{k+1}\\mid a(2k+1;h)\\,?$$",
+          "title": "奇边长正方形中央轴上非中心孔的额外整除性",
+          "value": "本题逐个可取的非中心轴上孔位考察匹配数是否还能多提出一个因子二。这一逐孔整除性给出定理三归约到 Kong 的总计数猜想时所需的中央轴贡献。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Seok Hyun Byun",
+          "Wayne Goddard"
+        ],
+        "locator": "Section Two, page Five, the hypothesis of Theorem Three and the paragraph immediately following its statement",
+        "path": "README.md",
+        "prior_credit": "Byun and Goddard isolate the fixed-hole statement as a sufficient step toward the aggregate conjecture they credit to Yong Kong. The fixed literature dossier credits Qihang Wang, in Theorem Two dot Two, with a proof for all admissible noncentral holes on the central axes.",
+        "revision": "30f1d2d2727d2697832c88c16de1c258af38026a",
+        "sha256": "ac5c527fa465c767e3704e9df928bb4a72caf44ffc67e3e713dbf8554fb1d10f"
+      },
+      "state": "preparing",
+      "target_digest": "94bedd2ed63c108b86d2e7c53625036d8d388155efe0b33c5c0f3bbc29f99c63"
+    }
+  }
 }
