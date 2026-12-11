@@ -24,6 +24,30 @@
           "value": "本题逐个可取的非中心轴上孔位考察匹配数是否还能多提出一个因子二。这一逐孔整除性给出定理三归约到 Kong 的总计数猜想时所需的中央轴贡献。"
         }
       },
+      "review": {
+        "boundary_cases": "The board of side one has only its excluded center. On the board of side three, the axial noncentral cells have the minority color. Boundary cells of the corner color on either axis remain in scope.",
+        "correspondence": {
+          "conclusion": "The natural number obtained by raising two to one more than the size parameter divides the number of perfect matchings after the prescribed hole is deleted.",
+          "correspondence": "Subtracting one from each manuscript coordinate gives the corresponding finite Lean index. This takes both central indices to the size parameter and preserves equal row and column parity.",
+          "definitions": "The square grid is the Cartesian product of two equal paths. Deleting the prescribed cell gives an induced subgraph. A perfect matching covers every remaining vertex exactly once.",
+          "hypotheses": "For each nonnegative size parameter, the hole lies on a central row or column, differs from their intersection, and has the checkerboard color shared by the corners.",
+          "reviewer": "site-review-TKSfBvvd44B3JfQjq78NyMM3LdICfvjQdhz2uFF3MFs",
+          "scope": "The target is the independent fixed-hole hypothesis that Byun and Goddard used to deduce a congruence for the total count. The fixed-hole proof is Wang’s later Theorem Two point Two.",
+          "source_statement": "The June 2025 preprint isolates the fixed-hole hypothesis of Theorem Three at the start of page Five and repeats it as a separately checked statement immediately thereafter."
+        },
+        "dependencies": "The Lean file imports Mathlib for finite coordinates, paths, graph products, induced subgraphs, matching subtypes and cardinality. The paper and the later written proof establish the scope and credit.",
+        "domains": "The size parameter ranges over all natural numbers. The hole ranges over ordered pairs of finite indices on the full board, subject to the axial, noncentral and checkerboard restrictions.",
+        "evidence": {
+          "audit_sha256": "bf383d7f92dd54dcbadd01e57d8865b971472fd1ef9fdca2c627dd1e46fdf386",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3503ba0f8dee2e8a3843746ecf96807b9263f1247184615c663a8b33331a1df4"
+        },
+        "nonvacuity": "The board of side five has admissible noncentral axial holes, including the cell at one-based row three and column five. The quantification is unbounded in the size parameter.",
+        "preparer": "site-publication-30f1d2d2727d2697832c88c16de1c258af38026a",
+        "reviewer": "site-review-TKSfBvvd44B3JfQjq78NyMM3LdICfvjQdhz2uFF3MFs",
+        "source_sha256": "ac5c527fa465c767e3704e9df928bb4a72caf44ffc67e3e713dbf8554fb1d10f",
+        "target_digest": "94bedd2ed63c108b86d2e7c53625036d8d388155efe0b33c5c0f3bbc29f99c63"
+      },
       "source": {
         "authors": [
           "Seok Hyun Byun",
@@ -35,7 +59,7 @@
         "revision": "30f1d2d2727d2697832c88c16de1c258af38026a",
         "sha256": "ac5c527fa465c767e3704e9df928bb4a72caf44ffc67e3e713dbf8554fb1d10f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "94bedd2ed63c108b86d2e7c53625036d8d388155efe0b33c5c0f3bbc29f99c63"
     }
   }
