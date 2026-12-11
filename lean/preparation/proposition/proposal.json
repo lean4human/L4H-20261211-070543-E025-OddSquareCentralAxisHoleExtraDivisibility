@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 0$, consider the $(2k+1)\\times(2k+1)$ square grid.",
+      "id": "board-size-and-domain",
+      "lean_fragment": "  ∀ (k : ℕ) (h : Fin (2 * k + 1) × Fin (2 * k + 1)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every admissible hole $h$ on the central row or the central column, other than the center",
+      "id": "central-axes-and-center",
+      "lean_fragment": "    (h.1.val = k ∨ h.2.val = k) →\n    ¬ (h.1.val = k ∧ h.2.val = k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A hole is admissible if it has the same checkerboard color as the corners, so the row and column indices of $h$ have equal parity.",
+      "id": "admissible-hole-color",
+      "lean_fragment": "    h.1.val % 2 = h.2.val % 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Grid vertices are adjacent when the corresponding cells share an edge.",
+      "id": "grid-adjacency",
+      "lean_fragment": "    let side := 2 * k + 1\n    let board := (SimpleGraph.pathGraph side).boxProd (SimpleGraph.pathGraph side)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a fixed hole $h$, let $a(2k+1;h)$ count the near-perfect matchings that leave exactly $h$ unmatched. Equivalently, it counts the perfect matchings of the grid graph with $h$ deleted.",
+      "id": "fixed-hole-matching-count",
+      "lean_fragment": "    let punctured := board.induce ({v | v ≠ h} : Set (Fin side × Fin side))\n    2 ^ (k + 1) ∣ Nat.card {M : punctured.Subgraph // M.IsPerfectMatching}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies\n\n$$2^{k+1}\\mid a(2k+1;h)$$",
+      "id": "extra-power-of-two",
+      "lean_fragment": "    2 ^ (k + 1) ∣ Nat.card {M : punctured.Subgraph // M.IsPerfectMatching}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-30f1d2d2727d2697832c88c16de1c258af38026a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target captures the pointwise divisibility statement isolated in the reduction. It counts perfect matchings after deleting a prescribed corner-color cell and asks whether two raised to one more than the size parameter always divides that count.",
+      "credit": "Seok Hyun Byun and Wayne Goddard isolated the fixed-hole question in their June 2025 arXiv revision. They credited Yong Kong for the conjectural aggregate congruence that motivated the reduction. Qihang Wang subsequently proved the fixed-hole statement in Theorem Two point Two of his Zenodo paper, with the proof in Section Seven.",
+      "motivation": "Byun and Goddard sought a stronger fixed-hole divisibility bound to control the axial contribution to the total number of near-perfect matchings. Each admissible noncentral hole on a central axis must supply one more factor of two than their general fixed-hole bound provides.",
+      "statement": "For each integer $k\\ge 0$, consider the $(2k+1)\\times(2k+1)$ square grid. For a fixed hole $h$, let $a(2k+1;h)$ count the near-perfect matchings that leave exactly $h$ unmatched. Equivalently, it counts the perfect matchings of the grid graph with $h$ deleted. For every such $k$, is it true that every admissible hole $h$ on the central row or the central column, other than the center, satisfies\n\n$$2^{k+1}\\mid a(2k+1;h)$$",
+      "title": "Extra divisibility for noncentral holes on the central axes of odd squares"
+    },
+    "zh": {
+      "contribution": "冻结目标把归约中单独列出的逐孔命题写为网格图命题。固定一个与四角同色的非中心轴上孔，删除该顶点后数完美匹配，问以二为底、以尺寸参数加一为指数的幂是否总能整除该计数。",
+      "credit": "Seok Hyun Byun 与 Wayne Goddard 在二〇二五年六月的预印本修订版中单独列出这项逐孔问题，并将启发归约的总计数同余猜想归于 Yong Kong。Qihang Wang 后来在 Zenodo 论文定理二点二给出逐孔命题，证明见第七节。",
+      "motivation": "Byun 与 Goddard 为了控制中央轴孔位对近完美匹配总数的贡献，单独考察逐孔整除性。中央轴上的每个可取非中心孔，需要比一般固定孔的整除下界多一个因子二。",
+      "statement": "对每个整数 $k\\ge 0$，考虑 $(2k+1)\\times(2k+1)$ 的正方形网格。对固定孔位 $h$，记 $a(2k+1;h)$ 为恰好留下 $h$ 未匹配的近完美匹配数，等价地，它是删除 $h$ 后所得网格图的完美匹配数。对每一个这样的 $k$，中央行或中央列上除正中心外的每一个可取孔位 $h$ 是否都满足\n\n$$2^{k+1}\\mid a(2k+1;h)\\,?$$",
+      "title": "奇边长正方形中央轴上非中心孔的额外整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-070543-E025-OddSquareCentralAxisHoleExtraDivisibility",
+  "review_scope": {
+    "boundary_cases": "The board of side one has only its excluded center. On the board of side three, the axial noncentral cells have the minority color. Boundary cells of the corner color on either axis remain in scope.",
+    "correspondence": {
+      "conclusion": "The natural number obtained by raising two to one more than the size parameter divides the number of perfect matchings after the prescribed hole is deleted.",
+      "correspondence": "Subtracting one from each manuscript coordinate gives the corresponding finite Lean index. This takes both central indices to the size parameter and preserves equal row and column parity.",
+      "definitions": "The square grid is the Cartesian product of two equal paths. Deleting the prescribed cell gives an induced subgraph. A perfect matching covers every remaining vertex exactly once.",
+      "hypotheses": "For each nonnegative size parameter, the hole lies on a central row or column, differs from their intersection, and has the checkerboard color shared by the corners.",
+      "reviewer": "site-review-TKSfBvvd44B3JfQjq78NyMM3LdICfvjQdhz2uFF3MFs",
+      "scope": "The target is the independent fixed-hole hypothesis that Byun and Goddard used to deduce a congruence for the total count. The fixed-hole proof is Wang’s later Theorem Two point Two.",
+      "source_statement": "The June 2025 preprint isolates the fixed-hole hypothesis of Theorem Three at the start of page Five and repeats it as a separately checked statement immediately thereafter."
+    },
+    "dependencies": "The Lean file imports Mathlib for finite coordinates, paths, graph products, induced subgraphs, matching subtypes and cardinality. The paper and the later written proof establish the scope and credit.",
+    "domains": "The size parameter ranges over all natural numbers. The hole ranges over ordered pairs of finite indices on the full board, subject to the axial, noncentral and checkerboard restrictions.",
+    "nonvacuity": "The board of side five has admissible noncentral axial holes, including the cell at one-based row three and column five. The quantification is unbounded in the size parameter.",
+    "preparer": "site-publication-30f1d2d2727d2697832c88c16de1c258af38026a",
+    "reviewer": "site-review-TKSfBvvd44B3JfQjq78NyMM3LdICfvjQdhz2uFF3MFs",
+    "source_sha256": "ac5c527fa465c767e3704e9df928bb4a72caf44ffc67e3e713dbf8554fb1d10f",
+    "target_digest": "94bedd2ed63c108b86d2e7c53625036d8d388155efe0b33c5c0f3bbc29f99c63"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seok Hyun Byun",
+      "Wayne Goddard"
+    ],
+    "locator": "Section Two, page Five, the hypothesis of Theorem Three and the paragraph immediately following its statement",
+    "path": "README.md",
+    "prior_credit": "Byun and Goddard isolate the fixed-hole statement as a sufficient step toward the aggregate conjecture they credit to Yong Kong. The fixed literature dossier credits Qihang Wang, in Theorem Two dot Two, with a proof for all admissible noncentral holes on the central axes.",
+    "revision": "30f1d2d2727d2697832c88c16de1c258af38026a",
+    "sha256": "ac5c527fa465c767e3704e9df928bb4a72caf44ffc67e3e713dbf8554fb1d10f"
+  },
+  "source_digest": "ac5c527fa465c767e3704e9df928bb4a72caf44ffc67e3e713dbf8554fb1d10f",
+  "sources": {
+    "README.md": {
+      "sha256": "ac5c527fa465c767e3704e9df928bb4a72caf44ffc67e3e713dbf8554fb1d10f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (h : Fin (2 * k + 1) × Fin (2 * k + 1)),\n    (h.1.val = k ∨ h.2.val = k) →\n    ¬ (h.1.val = k ∧ h.2.val = k) →\n    h.1.val % 2 = h.2.val % 2 →\n    let side := 2 * k + 1\n    let board := (SimpleGraph.pathGraph side).boxProd (SimpleGraph.pathGraph side)\n    let punctured := board.induce ({v | v ≠ h} : Set (Fin side × Fin side))\n    2 ^ (k + 1) ∣ Nat.card {M : punctured.Subgraph // M.IsPerfectMatching}\n",
+    "state": "preparing",
+    "target_digest": "94bedd2ed63c108b86d2e7c53625036d8d388155efe0b33c5c0f3bbc29f99c63"
+  },
+  "target_id": "proposition"
+}

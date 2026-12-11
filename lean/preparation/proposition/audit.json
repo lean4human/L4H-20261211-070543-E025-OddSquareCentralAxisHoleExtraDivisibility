@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At parameter zero there is one cell and the noncentral test excludes it. The board of side three also has no hole satisfying all the tests.",
+      "clause": "board-size-and-domain",
+      "conclusion": "The divisibility conclusion is required uniformly for each size and each qualifying hole in the square determined by that size.",
+      "definitions": "Both square dimensions are twice the parameter plus one. The manuscript coordinates start at one and the underlying finite indices in Lean start at zero.",
+      "dependencies": "Natural numbers and the product of two finite index types encode the family of square boards without any external theorem.",
+      "hypotheses": "The type of each index enforces the lower and upper board bounds. The axial, noncentral and corner-color tests are imposed separately on the resulting pair.",
+      "nonvacuity": "For size parameter two, the one-based cell in row three and column five passes all filters, and the statement also ranges over larger sizes.",
+      "quantifiers": "Every nonnegative integer size parameter is represented by a Lean natural number, and every hole on the resulting board has a pair of finite coordinates.",
+      "scope_and_credit": "This is the odd-square domain of Byun and Goddard’s fixed-hole hypothesis. Wang’s theorem starts at parameter one and the extra size-one board yields an empty hole class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The intersection is excluded at every size. Axial endpoints remain eligible when their checkerboard color agrees with the corners.",
+      "clause": "central-axes-and-center",
+      "conclusion": "Every corner-color cell satisfying those axis tests is subject to the same pointwise divisibility assertion.",
+      "definitions": "The one-based central coordinate is one more than the size parameter, so the corresponding zero-based coordinate equals that parameter.",
+      "dependencies": "The two Lean guards use the values of the finite index pair and ordinary disjunction, conjunction and negation.",
+      "hypotheses": "The disjunction requires at least one central coordinate. The negated conjunction rules out the common intersection of the axes.",
+      "nonvacuity": "The cell in row three and column five of a board of side five lies on the central row and has a distinct column index.",
+      "quantifiers": "For every board size, each cell on the union of the two central axes is tested individually after the center is excluded.",
+      "scope_and_credit": "Page Five of the 2025 preprint specifies the central row or column and explicitly excludes the center. Wang uses the same domain in Theorem Two point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All noncentral axial holes of the board of side three have the opposite color. For larger squares, the admissible axial endpoints depend on the size parity.",
+      "clause": "admissible-hole-color",
+      "conclusion": "The claimed divisibility applies to every remaining in-scope hole. An opposite-color hole gives zero matchings, for which the divisibility is automatic.",
+      "definitions": "On the odd square, the four corners share the color whose row and column indices have equal parity. Subtracting one from both indices preserves equality of parities.",
+      "dependencies": "The Lean parity guard compares remainders upon division by two, and the checkerboard follows from edge adjacency.",
+      "hypotheses": "The Lean filter admits both parities of corner-color cell. It excludes the opposite color, whose removal leaves an imbalance between the two color classes.",
+      "nonvacuity": "The one-based row and column indices three and five of the exhibited five-by-five example are both odd. Both-even examples occur on larger boards.",
+      "quantifiers": "The equal-parity condition is tested separately for every candidate hole and every value of the size parameter.",
+      "scope_and_credit": "Byun and Goddard use the corner-color convention on page Three. Wang defines the same cells as black in Definition Two point One, while Byun and Goddard call the majority color white on page Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a boundary cell a step leaving the finite coordinate interval is absent. At side one the graph has its sole vertex and no edge.",
+      "clause": "grid-adjacency",
+      "conclusion": "The product graph supplies the precise adjacency for the induced graph whose perfect matchings appear in the divisibility conclusion.",
+      "definitions": "The product of the two paths changes one coordinate by one while fixing the other, exactly the relation of sharing a cell edge.",
+      "dependencies": "Mathlib’s path graph and Cartesian graph product provide the edge relation used in the target graph.",
+      "hypotheses": "The board has free boundary, with coordinates from zero through the last finite index. There are no wraparound edges or diagonal edges.",
+      "nonvacuity": "On a board of side five the adjacent cells in the first row and first two columns give an edge of the graph after deleting the exhibited axial hole.",
+      "quantifiers": "For each size the graph has every ordered pair of board coordinates as a vertex before deleting the fixed hole.",
+      "scope_and_credit": "The preprint identifies domino adjacency with grid adjacency, and the later proof explicitly uses Manhattan distance one and free boundary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty matching families have cardinality zero. Boards with no eligible hole contribute no obligation, and eligible boundary holes use the same deletion operation.",
+      "clause": "fixed-hole-matching-count",
+      "conclusion": "The finite cardinality of the matching subtype is the unweighted fixed-hole count. It therefore supplies the same natural number for the divisibility relation.",
+      "definitions": "The induced subgraph retains precisely the vertices other than the hole and the edges between them. A perfect matching subgraph covers all of those retained vertices.",
+      "dependencies": "The induced subgraph and perfect matching predicate come from Mathlib. A finite graph has finitely many subgraphs, so natural cardinality gives the finite unweighted count.",
+      "hypotheses": "The matchings counted on the full board leave exactly the chosen vertex unmatched. Restricting the same edge set to the punctured board makes it perfect there.",
+      "nonvacuity": "For example, deleting the middle cell of the last column on the five-by-five board leaves a four-column rectangle and two pairs in the last column, which admit a tiling.",
+      "quantifiers": "The size and the single prescribed hole are bound before the matching count is formed, so each eligible hole gives its own count.",
+      "scope_and_credit": "The preprint makes the fixed-hole matching equivalence explicit on page Three. Wang’s Definition Two point One also counts matchings without identifying rotations or reflections.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the count is zero it is divisible by every positive power of two. The excluded center has no divisibility obligation even at size one.",
+      "clause": "extra-power-of-two",
+      "conclusion": "The power of two is the divisor and the fixed-hole count is the dividend. The Lean proposition asserts the affirmative answer.",
+      "definitions": "One more than the size parameter is the entire exponent of two. The expression on the right denotes the number of perfect matchings after deletion.",
+      "dependencies": "The target uses natural exponentiation, divisibility and cardinality. An affirmative literature proof is supplied by Wang’s Theorem Two point Two and Section Seven.",
+      "hypotheses": "The asserted divisor is conditional on the axial, noncentral and corner-color predicates. No assumption of positive matching count is imposed.",
+      "nonvacuity": "The board of side five has a qualifying noncentral hole, for which the required divisor is eight. The domain also includes arbitrarily large boards.",
+      "quantifiers": "The same divisibility direction is asserted for every eligible cell at each board size, without a cutoff at the tested sizes.",
+      "scope_and_credit": "The divisor is the one specified in the hypothesis of Byun and Goddard’s Theorem Three. The aggregate congruence is the consequence of their established reduction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3503ba0f8dee2e8a3843746ecf96807b9263f1247184615c663a8b33331a1df4",
+  "repository": "lean4human/L4H-20261211-070543-E025-OddSquareCentralAxisHoleExtraDivisibility",
+  "reviewer_operation": "site-review-TKSfBvvd44B3JfQjq78NyMM3LdICfvjQdhz2uFF3MFs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean cover the full separately stated fixed-hole hypothesis on page Five of the Byun and Goddard preprint. The anchored clauses account for the odd-square parameter, grid adjacency, either central axis, the excluded center, the corner-color restriction, the equivalence of the matching counts and the extra power of two. The original preprint’s finite calculation is historical evidence and does not restrict the universal statement. The singleton extension adds no eligible hole. Wang proves the positive-size statement in his later paper.",
+  "source_digest": "ac5c527fa465c767e3704e9df928bb4a72caf44ffc67e3e713dbf8554fb1d10f",
+  "target_id": "proposition"
+}
